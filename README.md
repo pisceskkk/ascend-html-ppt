@@ -1,11 +1,11 @@
-# Huawei & Ascend HTML PPT Suite
+# Huawei & Ascend HTML PPT Suite (`ascend-html-ppt`)
 
-An offline-first, print-to-PDF-ready 16:9 (`1280×720`) HTML/CSS presentation suite and AI Agent Skill featuring two complementary Huawei / Ascend visual design systems, dual token-driven color palettes, 21 extracted transparent PNG logos, and a zero-dependency single-file bundler.
+An offline-first, PPT-structured 16:9 (`1280×720` / `13.333in × 7.5in`) HTML/CSS presentation suite and AI Agent Skill. Built so future Agents can directly select slide layouts by `data-layout`, fill HTML slots without touching CSS, bundle into a self-contained single HTML file, and export exact **16:9 PPT-sized PNG slides** and **16:9 PDF** in one command.
 
 ## Templates Included
 
 ### 1. Style A — Executive VI V2.0 (`templates/executive-v2/`)
-A faithful 1:1 HTML/CSS replication of all **35 slides** (`P01–P35`) from `Huawei_Ascend_Executive_Template_16x9.pptx`:
+A faithful 1:1 HTML/CSS replication of all **35 slides** (`P01–P35`) from `Huawei_Ascend_Executive_Template_16x9.pptx`, with semantic `data-slide="01"`..`"35"` and `data-layout="..."` blueprint IDs on every `<section class="slide">`:
 - **5 Covers (P01–P05)**: 5.6 White Standard, 6.1B Full-Bleed Hero, 5.8 Dark Grey (`#2D2A29`), 5.7 Dark Black Huawei (`#161312`), 5.9 Keynote Ascend
 - **Agenda & Dividers (P06–P09)**: Dual White/Dark Grey agendas + Dark Black guide & Dark Grey split dividers
 - **Executive Narrative (P10–P16)**: Dual Executive Summaries, Challenges vs Target Comparison, Four Pillars, Split Narrative, Keynote Quote, and 2.47 Full-Red Climax Slide (`#C7000B`)
@@ -15,7 +15,7 @@ A faithful 1:1 HTML/CSS replication of all **35 slides** (`P01–P35`) from `Hua
 - **Interactive Viewer HUD** (auto-hidden in `@media print`): Deck Scroll vs Present Mode (`←` / `→` / `Space` / `Esc`), slide counter, quick jump menu, and one-click Print/PDF.
 
 ### 2. Style B — Classic Technical Report (`templates/classic-tech/`)
-A high-density engineering and technical review presentation template built around conclusion-first vertical label blocks, fenced cards, rectilinear flowcharts, compact/roomy tables, and strict 6-color chart discipline.
+A high-density engineering and technical review presentation template (`data-layout="classic-*"`) built around conclusion-first vertical label blocks, fenced cards, rectilinear flowcharts, compact/roomy tables, and strict 6-color chart discipline.
 
 ---
 
@@ -35,7 +35,7 @@ A high-density engineering and technical review presentation template built arou
 ```text
 .
 ├── index.html                          # VI V2.0 Hub landing page
-├── SKILL.md                            # Unified AI Agent Skill (Style A + Style B)
+├── SKILL.md                            # Unified AI Agent Skill + 35-Slide Layout Catalog
 ├── palettes/
 │   ├── executive-v2.css                # Executive VI V2.0 CSS variables
 │   ├── classic-tech.css                # Classic Tech 6-color CSS variables
@@ -44,11 +44,11 @@ A high-density engineering and technical review presentation template built arou
 ├── templates/
 │   ├── executive-v2/
 │   │   ├── executive-v2.css
-│   │   ├── index.html                  # All 35 slides (linked assets)
+│   │   ├── index.html                  # All 35 slides with data-layout IDs
 │   │   └── Huawei_Ascend_Executive_Template_16x9.standalone.html
 │   └── classic-tech/
 │       ├── huawei.css
-│       ├── example.html
+│       ├── example.html                # 6 core slides with data-layout IDs
 │       └── example.standalone.html
 ├── assets/
 │   ├── logos/                          # 21 extracted transparent PNG logos (light/dark)
@@ -58,36 +58,43 @@ A high-density engineering and technical review presentation template built arou
 │   ├── style-guide-classic.md          # Classic Tech report style guide
 │   └── color-palettes.md               # Unified side-by-side palette spec
 └── scripts/
-    └── bundle-single-file.py           # Zero-dependency single-file HTML bundler
+    ├── bundle-single-file.py           # Zero-dependency single-file HTML bundler
+    └── export-deck.mjs                 # Zero-dependency PPT-size PNG/PDF exporter & QA CLI
 ```
 
 ---
 
-## Usage
+## Agent End-to-End Authoring & Export Workflow
 
-### Browse Locally (Offline — Zero External CDNs)
-Open `index.html`, `templates/executive-v2/index.html`, `templates/classic-tech/example.html`, or `palettes/index.html` directly in any modern browser.
+1. **Pick layouts by `data-layout`** from the catalog in [SKILL.md](SKILL.md) (`templates/executive-v2/index.html` or `templates/classic-tech/example.html`) and pair with `palettes/executive-v2.css` or `palettes/classic-tech.css`.
+2. **Fill HTML slots** directly inside each `<section class="slide" data-slide="NN" data-layout="...">` (locked to exact `1280×720` / 16:9 PPT canvas).
+3. **Bundle into a single offline HTML file** (zero external dependencies):
+   ```bash
+   python3 scripts/bundle-single-file.py \
+     templates/executive-v2/index.html \
+     -o templates/executive-v2/Huawei_Ascend_Executive_Template_16x9.standalone.html
+   ```
+4. **Export PPT-sized 16:9 PNG slides and/or 16:9 PDF with built-in QA checks** (zero npm packages required — uses Node 22+ & local Chrome/Chromium via CDP):
+   ```bash
+   # Export 35-page 16:9 PDF (13.333x7.5in) + 2x crisp PNG slides (2560x1440) + auto QA check
+   node scripts/export-deck.mjs templates/executive-v2/index.html \
+     --pdf out/executive-v2.pdf \
+     --png-dir out/slides/ \
+     --scale 2
 
-### Bundle into a Single Self-Contained HTML File
-```bash
-python3 scripts/bundle-single-file.py \
-  templates/executive-v2/index.html \
-  -o templates/executive-v2/Huawei_Ascend_Executive_Template_16x9.standalone.html
-```
-This resolves all `<link rel="stylesheet">`, nested `@import`, `<img src>`, and CSS `url()` references into a single offline `.html` file with zero external dependencies.
+   # Export 1x exact 1280x720 PNG slides
+   node scripts/export-deck.mjs templates/classic-tech/example.html \
+     --pdf out/classic-tech.pdf \
+     --png-dir out/classic-slides/ \
+     --scale 1
 
-### Export to 16:9 PDF
-- **Browser**: Open the deck → click **Print / PDF** (or `Cmd/Ctrl + P`) → Destination **Save as PDF** → Margins **None**, **Background graphics** enabled.
-- **Headless Chrome**:
-  ```bash
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-    --headless --disable-gpu --no-pdf-header-footer \
-    --print-to-pdf=Huawei_Ascend_Executive_Template_16x9.pdf \
-    "file://$(pwd)/templates/executive-v2/Huawei_Ascend_Executive_Template_16x9.standalone.html"
-  ```
+   # Run layout overflow / broken-image / console-error checks only
+   node scripts/export-deck.mjs my-deck.html --check --json
+   ```
+   Every run automatically verifies all slides for overflow (`scrollHeight > clientHeight` / `scrollWidth > clientWidth`), clipped boxes, broken images (`naturalWidth === 0`), and console errors, exiting non-zero if any slide fails.
 
-### Using as an AI Agent Skill
-Point your coding/writing agent at `SKILL.md` (along with `references/` and `palettes/`). The skill guides the agent to choose between Style A (Executive VI V2.0) and Style B (Classic Tech), enforce conclusion-first structure and strict color discipline, bundle single-file deliverables, and visually verify every slide.
+### Interactive Browser Viewing & Manual Print
+Open `index.html`, `templates/executive-v2/index.html`, `templates/classic-tech/example.html`, or `palettes/index.html` directly in any browser (zero CDN dependencies). For manual PDF export, press `Cmd/Ctrl + P` (or click **Print / PDF**), choose **Save as PDF**, Margins **None**, and enable **Background graphics**.
 
 ---
 
