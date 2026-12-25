@@ -1,5 +1,5 @@
 ---
-name: huawei-ascend-html-ppt
+name: ascend-html-ppt
 description: 生成华为/昇腾官方规范风格 HTML PPT（16:9，离线自包含，支持一键打印导出 PDF）。内置双模板体系：Style A（Executive VI V2.0 35 页高管/发布会母版）与 Style B（Classic Tech 高密度技术/架构评审汇报），并配备双色卡与单文件打包工具。
 ---
 
