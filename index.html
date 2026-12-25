@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huawei &amp; Ascend HTML PPT Suite · Executive VI V2.0 &amp; Classic Tech</title>
+<link rel="stylesheet" href="palettes/executive-v2.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--vi-surface-light);
+    color: var(--vi-black);
+    font-family: var(--vi-font);
+    line-height: 1.55;
+  }
+  .top-stripe { height: 4px; background: var(--vi-red); }
+  .container { max-width: 1180px; margin: 0 auto; padding: 40px 36px 72px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    padding: 40px 44px 36px;
+    margin-bottom: 28px;
+  }
+  .hero-corner {
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 38px; height: 38px;
+    border-top: 3px solid var(--vi-red);
+    border-right: 3px solid var(--vi-red);
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700; color: var(--vi-gray-dark);
+    letter-spacing: 0.04em; margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: ""; width: 32px; height: 4px; background: var(--vi-red);
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 32px; font-weight: 700; line-height: 1.25;
+    color: var(--vi-black);
+  }
+  .hero-desc {
+    margin: 0 0 24px;
+    max-width: 820px;
+    font-size: 15px; color: var(--vi-gray-dark);
+  }
+  .hero-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 18px; border-top: 1px solid var(--vi-border-light);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 3px;
+    background: var(--vi-surface-light); color: var(--vi-black);
+    border: 1px solid var(--vi-border-light);
+  }
+  .badge.red { background: var(--vi-red); color: #FFF; border-color: var(--vi-red); }
+  .hero-logo { height: 28px; width: auto; }
+
+  /* Cards Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .hub-card {
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    border-top: 5px solid var(--vi-black);
+    padding: 26px 28px 24px;
+    display: flex; flex-direction: column;
+    transition: border-color .15s;
+  }
+  .hub-card.is-primary { border-color: var(--vi-red); border-top-width: 5px; }
+  .hub-card:hover { border-color: var(--vi-red); }
+  .card-tag {
+    font-family: var(--vi-font-en);
+    font-size: 11.5px; font-weight: 700;
+    color: var(--vi-gray-mid); letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .hub-card.is-primary .card-tag { color: var(--vi-red); }
+  .hub-card h2 {
+    margin: 0 0 10px;
+    font-size: 21px; font-weight: 700; color: var(--vi-black);
+  }
+  .hub-card p {
+    margin: 0 0 18px;
+    font-size: 14px; color: var(--vi-gray-dark); flex: 1;
+  }
+  .card-specs {
+    list-style: none; margin: 0 0 20px; padding: 12px 0 0;
+    border-top: 1px solid var(--vi-border-light);
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 13px; color: var(--vi-gray-dark);
+  }
+  .card-specs li::before { content: "▪ "; color: var(--vi-gray-mid); font-weight: 700; }
+  .hub-card.is-primary .card-specs li::before { color: var(--vi-red); }
+  .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 16px; font-size: 13.5px; font-weight: 700;
+    text-decoration: none; border-radius: 3px;
+    border: 1px solid var(--vi-black);
+    background: var(--vi-black); color: #FFF;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--vi-red); border-color: var(--vi-red); }
+  .btn.red { background: var(--vi-red); border-color: var(--vi-red); color: #FFF; }
+  .btn.red:hover { background: var(--vi-wine-100); border-color: var(--vi-wine-100); }
+  .btn.outline { background: #FFF; color: var(--vi-black); border-color: var(--vi-border-light); }
+  .btn.outline:hover { border-color: var(--vi-red); color: var(--vi-red); }
+
+  /* Quick Guide Footer */
+  .guide-bar {
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    border-left: 6px solid var(--vi-black);
+    padding: 20px 26px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  @media (max-width: 820px) { .guide-bar { grid-template-columns: 1fr; } }
+  .guide-item h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--vi-black); }
+  .guide-item p { margin: 0; font-size: 13px; color: var(--vi-gray-dark); }
+  .guide-item code {
+    font-family: Consolas, Menlo, monospace; font-size: 12px;
+    background: var(--vi-surface-light); padding: 1px 5px;
+    border: 1px solid var(--vi-border-light);
+  }
+  .footer-note {
+    margin-top: 24px;
+    font-size: 12px; color: var(--vi-gray-mid);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+<div class="container">
+  <section class="hero">
+    <div class="hero-corner"></div>
+    <div class="eyebrow">HUAWEI &amp; ASCEND HTML PRESENTATION SYSTEM · OFFLINE-FIRST · PRINT-TO-PDF READY</div>
+    <h1>华为 / 昇腾 HTML PPT 演示与设计系统</h1>
+    <p class="hero-desc">
+      集成了 1:1 复刻的 <strong>Executive VI V2.0（35 页全量母版）</strong>、高密度工程汇报 <strong>Classic Tech 模板</strong>、<strong>双体系交互色典</strong>与 <strong>单文件自包含打包工具</strong>。全套零外部 CDN 依赖，支持 Chrome 一键无边距导出 16:9 高清 PDF。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-badges">
+        <span class="badge red">35 Slides · VI V2.0</span>
+        <span class="badge">1280×720 (16:9)</span>
+        <span class="badge">Zero CDN / Offline</span>
+        <span class="badge">21 Extracted PNG Logos</span>
+      </div>
+      <img class="hero-logo" src="assets/logos/cobrand-en-line-light.png" alt="HUAWEI | Ascend">
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <!-- Card 1: Executive VI V2.0 -->
+    <article class="hub-card is-primary">
+      <div class="card-tag">STYLE A · EXECUTIVE VI V2.0 (35 SLIDES)</div>
+      <h2>Executive VI V2.0 全量 35 页高管母版</h2>
+      <p>1:1 忠实复刻 <code>Huawei_Ascend_Executive_Template_16x9.pptx</code>，完整涵盖 5 套封面、双版目录/摘要/KPI、原数据内联 SVG 图表、三线表、路线图、分层架构、2×2 矩阵、金字塔、案例、团队、法务页与 4 页 VI 附录工具箱。</p>
+      <ul class="card-specs">
+        <li>内置 Deck Scroll 与 Present Mode 演示模式（←/→/Space/Esc 翻页）</li>
+        <li>严守 1:9 红灰面积配比与 5.6 白 / 5.8 深灰 / 5.7·5.9 深黑 / 2.47 全红四画布</li>
+        <li>全部 21 枚官方高清透明 PNG 标志精确按页映射</li>
+      </ul>
+      <div class="card-actions">
+        <a class="btn red" href="templates/executive-v2/index.html">打开 35 页完整母版 →</a>
+        <a class="btn outline" href="templates/executive-v2/Huawei_Ascend_Executive_Template_16x9.standalone.html">单文件离线版</a>
+      </div>
+    </article>
+
+    <!-- Card 2: Classic Tech -->
+    <article class="hub-card">
+      <div class="card-tag">STYLE B · CLASSIC TECHNICAL REPORT</div>
+      <h2>Classic 高密度技术汇报模板</h2>
+      <p>面向研发架构评审、模型与系统深度分析、项目阶段汇报的高信息密度工程模板，内置结论先行标签块、骑线围栏卡片、直角流程图、紧凑/宽松数据表与章节面包屑。</p>
+      <ul class="card-specs">
+        <li>严守 6 色图表色卡纪律（蓝/绿/青全面退役，拒绝 AI 味）</li>
+        <li>支持多层级技术架构流图与高密度参数对比表</li>
+        <li>支持一键单文件内联打包与无边距 PDF 打印</li>
+      </ul>
+      <div class="card-actions">
+        <a class="btn" href="templates/classic-tech/example.html">打开 Classic 示例页 →</a>
+        <a class="btn outline" href="templates/classic-tech/example.standalone.html">单文件离线版</a>
+      </div>
+    </article>
+
+    <!-- Card 3: Dual Color Palettes -->
+    <article class="hub-card">
+      <div class="card-tag">COLOR SYSTEM · INTERACTIVE SWATCHES</div>
+      <h2>双体系交互色典 &amp; 2.48 灰度禁区矩阵</h2>
+      <p>并排展示 Executive VI V2.0 全色典（Priority 1/2/3 + 同色系延展 + 暗色表面）与 Classic Tech 6 色图表色卡，以及 VI V2.0 2.48 红线插画 0%–100% 背景灰度禁区矩阵。</p>
+      <ul class="card-specs">
+        <li>一键点击复制 HEX 色值或 CSS Custom Property 变量名</li>
+        <li>附带 <code>palettes/palettes.json</code> 供脚本与 AI Agent 机读</li>
+      </ul>
+      <div class="card-actions">
+        <a class="btn" href="palettes/index.html">打开交互式双色典 →</a>
+        <a class="btn outline" href="palettes/palettes.json">查看 JSON Schema</a>
+      </div>
+    </article>
+
+    <!-- Card 4: AI Skill & Documentation -->
+    <article class="hub-card">
+      <div class="card-tag">AGENT SKILL · STYLE GUIDES &amp; BUNDLER</div>
+      <h2>统一 Skill 规范与单文件打包工具</h2>
+      <p>开箱即用的 AI 演示文稿生成 Skill（<code>SKILL.md</code>），完整沉淀两套设计规范、反 AI 味写作法则、无头浏览器巡检与零依赖 Python 单文件打包工作流。</p>
+      <ul class="card-specs">
+        <li><code>SKILL.md</code> — 统一选型、写作纪律与自动化交付流程</li>
+        <li><code>references/style-guide-v2.md</code> &amp; <code>style-guide-classic.md</code></li>
+        <li><code>scripts/bundle-single-file.py</code> — 零依赖内联 CSS + Base64 图片</li>
+      </ul>
+      <div class="card-actions">
+        <a class="btn outline" href="SKILL.md">SKILL.md</a>
+        <a class="btn outline" href="references/color-palettes.md">色卡对照表</a>
+        <a class="btn outline" href="README.md">README</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="guide-bar">
+    <div class="guide-item">
+      <h3>单文件自包含打包</h3>
+      <p>运行 <code>python3 scripts/bundle-single-file.py &lt;input.html&gt;</code>，自动递归内联所有 CSS 与本地图片为单个可离线传播的 HTML 文件。</p>
+    </div>
+    <div class="guide-item">
+      <h3>Chrome 一键导出 PDF</h3>
+      <p>打开任意 deck 按 <code>Cmd/Ctrl + P</code>（或点击顶部 <code>Print / PDF</code>），目标选"另存为 PDF"，自动隐藏 HUD 并按 1280×720 逐页导出。</p>
+    </div>
+    <div class="guide-item">
+      <h3>键盘演示快捷操作</h3>
+      <p>切换 <code>Present Mode</code> 后使用 <code>←</code> / <code>→</code> / <code>Space</code> 翻页、<code>Esc</code> 退出全屏演示模式，顶部下拉框支持秒跳任意页。</p>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <span>Offline-first 16:9 HTML Presentation Suite · Built for Huawei &amp; Ascend VI Compliance</span>
+    <span>Trademark Notice: HUAWEI, 华为, 昇腾, Ascend are trademarks of Huawei Technologies Co., Ltd.</span>
+  </div>
+</div>
+</body>
+</html>

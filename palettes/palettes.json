@@ -1,0 +1,130 @@
+{
+  "version": "2.0",
+  "description": "Dual Huawei & Ascend HTML Presentation Color Palettes (Executive VI V2.0 + Classic Technical Report 6-Color Palette) and VI V2.0 Section 2.48 Greyscale Compliance Matrix.",
+  "palettes": {
+    "executive_v2": {
+      "name": "Huawei / Ascend Executive VI V2.0",
+      "cssFile": "palettes/executive-v2.css",
+      "ratioRule": "1:9 Red-Grey (brand red area <= 10% per standard slide; full-red climax slide max 1 per deck)",
+      "groups": [
+        {
+          "id": "priority_1",
+          "name": "Priority 1: Brand Red & Neutral Warm Grey Five-Step (2.26-2.28)",
+          "usage": "90% of daily executive slides and 1-4 series charts",
+          "colors": [
+            { "name": "华为红 (通用)", "en": "Huawei Red (Universal)", "pantone": "185C", "hex": "#C7000B", "var": "--vi-red", "textOnColor": "#FFFFFF", "role": "Primary accent, Huawei Line A/B, active badges, lead chart series" },
+            { "name": "CBG红 (专用)", "en": "CBG Red (Dedicated)", "pantone": "186C", "hex": "#CE0E2D", "var": "--vi-red-cbg", "textOnColor": "#FFFFFF", "role": "Consumer Business Group flat logo & dedicated materials" },
+            { "name": "官方黑", "en": "Official Warm Black", "pantone": "Blk 6C", "hex": "#231815", "var": "--vi-black", "textOnColor": "#FFFFFF", "role": "Primary titles, table headers, baseline series" },
+            { "name": "深灰", "en": "Dark Grey", "pantone": "CG 11C", "hex": "#595757", "var": "--vi-gray-dark", "textOnColor": "#FFFFFF", "role": "Body copy, subtitles, secondary headers, axis labels" },
+            { "name": "中灰", "en": "Mid Grey", "pantone": "CG 9C", "hex": "#9FA0A0", "var": "--vi-gray-mid", "textOnColor": "#FFFFFF", "role": "Footnotes, metadata, industry average series" },
+            { "name": "浅灰", "en": "Light Grey", "pantone": "CG 2C", "hex": "#DCDDDD", "var": "--vi-gray-light", "textOnColor": "#231815", "role": "Dividers, hairlines, card borders, chart gridlines" }
+          ]
+        },
+        {
+          "id": "same_hue",
+          "name": "Same-Hue Extension (2.25)",
+          "usage": "5-6 series charts before introducing P2/P3 accents",
+          "colors": [
+            { "name": "酒红 100%", "en": "Wine Red 100%", "hex": "#7F0001", "var": "--vi-wine-100", "textOnColor": "#FFFFFF" },
+            { "name": "酒红 80%", "en": "Wine Red 80%", "hex": "#993334", "var": "--vi-wine-80", "textOnColor": "#FFFFFF" },
+            { "name": "酒红 50%", "en": "Wine Red 50%", "hex": "#BF8080", "var": "--vi-wine-50", "textOnColor": "#FFFFFF" },
+            { "name": "华为红 80%", "en": "Huawei Red 80%", "hex": "#D2333C", "var": "--vi-red-80", "textOnColor": "#FFFFFF" },
+            { "name": "华为红 50%", "en": "Huawei Red 50%", "hex": "#E38085", "var": "--vi-red-50", "textOnColor": "#231815" },
+            { "name": "华为红 30%", "en": "Huawei Red 30%", "hex": "#EEB3B6", "var": "--vi-red-30", "textOnColor": "#231815" }
+          ]
+        },
+        {
+          "id": "priority_2_warm",
+          "name": "Priority 2: Warm Fallback (2.29)",
+          "usage": "6+ series charts only, small areas; never for decorative cards",
+          "colors": [
+            { "name": "P2 · 玫瑰红", "en": "Rose Red", "hex": "#C40054", "var": "--vi-rose", "textOnColor": "#FFFFFF" },
+            { "name": "P2 · 暖橙", "en": "Warm Orange", "hex": "#ED6D00", "var": "--vi-orange", "textOnColor": "#FFFFFF" },
+            { "name": "P2 · 暖黄", "en": "Warm Yellow", "hex": "#FCC800", "var": "--vi-yellow", "textOnColor": "#231815" }
+          ]
+        },
+        {
+          "id": "priority_3_cool",
+          "name": "Priority 3: Cool Fallback (2.30)",
+          "usage": "6+ series charts only after Priority 2 is exhausted",
+          "colors": [
+            { "name": "P3 · 生态绿", "en": "Eco Green", "hex": "#62B230", "var": "--vi-green", "textOnColor": "#FFFFFF" },
+            { "name": "P3 · 科技青", "en": "Tech Cyan", "hex": "#30B5C5", "var": "--vi-cyan", "textOnColor": "#FFFFFF" }
+          ]
+        },
+        {
+          "id": "surfaces",
+          "name": "Slide Surfaces (5.6 White / 5.8 Dark Grey / 5.7-5.9 Dark Black)",
+          "usage": "Official slide canvas, card fills, and structural borders",
+          "colors": [
+            { "name": "5.6 白底", "en": "White Canvas", "hex": "#FFFFFF", "var": "--vi-bg-white", "textOnColor": "#231815" },
+            { "name": "浅灰卡片底", "en": "Light Surface", "hex": "#F5F5F5", "var": "--vi-surface-light", "textOnColor": "#231815" },
+            { "name": "5.8 深灰底", "en": "Dark Grey Canvas", "hex": "#2D2A29", "var": "--vi-bg-grey", "textOnColor": "#FFFFFF" },
+            { "name": "5.8 深灰卡片", "en": "Dark Grey Surface", "hex": "#3B3837", "var": "--vi-surface-grey", "textOnColor": "#FFFFFF" },
+            { "name": "5.8 深灰边框", "en": "Dark Grey Border", "hex": "#524E4D", "var": "--vi-border-grey", "textOnColor": "#FFFFFF" },
+            { "name": "5.7/5.9 深黑底", "en": "Dark Black Canvas", "hex": "#161312", "var": "--vi-bg-black", "textOnColor": "#FFFFFF" },
+            { "name": "5.7 深黑面板", "en": "Dark Black Panel", "hex": "#24201F", "var": "--vi-surface-black", "textOnColor": "#FFFFFF" },
+            { "name": "5.7 深黑边框", "en": "Dark Black Border", "hex": "#3D3837", "var": "--vi-border-black", "textOnColor": "#FFFFFF" }
+          ]
+        }
+      ]
+    },
+    "classic_tech": {
+      "name": "Classic Technical Report (6-Color Chart Palette)",
+      "cssFile": "palettes/classic-tech.css",
+      "ratioRule": "Strict 6-color chart discipline + black/white/gray neutrals; blue/green/cyan retired",
+      "groups": [
+        {
+          "id": "chart_6",
+          "name": "Core 6-Color Chart Palette (Series Order Left to Right)",
+          "usage": "All charts, highlights, badges, and status encoding in high-density engineering reports",
+          "colors": [
+            { "name": "浅灰", "en": "Light Gray", "hex": "#C5C5C5", "var": "--hw-gray-lt", "textOnColor": "#1D1D1A", "role": "Baseline series, light layer bands, table hairlines" },
+            { "name": "中灰", "en": "Mid Gray", "hex": "#929292", "var": "--hw-gray-md", "textOnColor": "#FFFFFF", "role": "Secondary chart series, muted captions" },
+            { "name": "深灰", "en": "Dark Gray", "hex": "#666666", "var": "--hw-gray-dk", "textOnColor": "#FFFFFF", "role": "Secondary text, footer, baseline & challenge tag" },
+            { "name": "亮红", "en": "Bright Red", "hex": "#E9002F", "var": "--hw-red-bright", "textOnColor": "#FFFFFF", "role": "Cover L-bracket, graphic accent, highlight chart series" },
+            { "name": "深红", "en": "Deep Red", "hex": "#C00000", "var": "--hw-red", "textOnColor": "#FFFFFF", "role": "Slide title, key KPI, active TOC, red tag, positive/P0 status" },
+            { "name": "琥珀", "en": "Amber", "hex": "#FBA000", "var": "--hw-amber", "textOnColor": "#1D1D1A", "role": "Caution / P1 fills, dots & chart series (never small text)" }
+          ]
+        },
+        {
+          "id": "neutrals_tints",
+          "name": "Neutrals & 12% Semantic Tints",
+          "usage": "Typography, slide backgrounds, panels, and flow nodes",
+          "colors": [
+            { "name": "正文近黑", "en": "Body Near-Black", "hex": "#1D1D1A", "var": "--hw-ink", "textOnColor": "#FFFFFF" },
+            { "name": "目录浅灰底", "en": "TOC Background", "hex": "#EBEBEB", "var": "--hw-bg-gray", "textOnColor": "#1D1D1A" },
+            { "name": "内容灰面板", "en": "Content Panel", "hex": "#F2F2F2", "var": "--hw-panel", "textOnColor": "#1D1D1A" },
+            { "name": "画布纯白", "en": "Canvas White", "hex": "#FFFFFF", "var": "--hw-white", "textOnColor": "#1D1D1A" },
+            { "name": "红 12% 浅底", "en": "Red 12% Tint", "hex": "#FCE0E6", "var": "--hw-tint-red", "textOnColor": "#1D1D1A" },
+            { "name": "琥珀 12% 浅底", "en": "Amber 12% Tint", "hex": "#FDEED2", "var": "--hw-tint-amber", "textOnColor": "#1D1D1A" }
+          ]
+        }
+      ]
+    }
+  },
+  "greyscale_compliance_2_48": {
+    "rule": "For Huawei red-line single-stroke illustrations (#C7000B), ONLY 0%-30% light grey and 90%-100% deep black backgrounds are permitted. 40%-80% mid-grey is strictly forbidden due to muddy red contrast.",
+    "strokeWidths": {
+      "0%": "0.75pt",
+      "10%": "0.75pt",
+      "20%": "1.0pt",
+      "30%": "1.25pt",
+      "90%": "1.0pt",
+      "100%": "1.0pt"
+    },
+    "steps": [
+      { "percent": 0,   "hex": "#FFFFFF", "allowed": true,  "zone": "light_allowed",  "label": "✓ 可用" },
+      { "percent": 10,  "hex": "#E6E6E6", "allowed": true,  "zone": "light_allowed",  "label": "✓ 可用" },
+      { "percent": 20,  "hex": "#CCCCCC", "allowed": true,  "zone": "light_allowed",  "label": "✓ 可用" },
+      { "percent": 30,  "hex": "#B2B2B2", "allowed": true,  "zone": "light_allowed",  "label": "✓ 可用" },
+      { "percent": 40,  "hex": "#999999", "allowed": false, "zone": "mid_forbidden",  "label": "✗ 禁用" },
+      { "percent": 50,  "hex": "#808080", "allowed": false, "zone": "mid_forbidden",  "label": "✗ 禁用" },
+      { "percent": 60,  "hex": "#666666", "allowed": false, "zone": "mid_forbidden",  "label": "✗ 禁用" },
+      { "percent": 70,  "hex": "#4D4D4D", "allowed": false, "zone": "mid_forbidden",  "label": "✗ 禁用" },
+      { "percent": 80,  "hex": "#333333", "allowed": false, "zone": "mid_forbidden",  "label": "✗ 禁用" },
+      { "percent": 90,  "hex": "#191919", "allowed": true,  "zone": "dark_allowed",   "label": "✓ 可用" },
+      { "percent": 100, "hex": "#000000", "allowed": true,  "zone": "dark_allowed",   "label": "✓ 可用" }
+    ]
+  }
+}

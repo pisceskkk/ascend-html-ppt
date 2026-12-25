@@ -1,0 +1,68 @@
+/* ============================================================
+   Huawei / Ascend Executive VI V2.0 Color & Surface Tokens
+   Extracted from Huawei_Ascend_Executive_Template_16x9.pptx (35 slides)
+   Discipline: 1:9 Red-Grey ratio on standard pages (<=10% red area)
+   ============================================================ */
+
+:root {
+  /* ---- Priority 1: Core Brand Red & Five-Step Warm Neutral Grey (2.26-2.28) ---- */
+  --vi-red:          #C7000B;  /* Huawei Red (Universal, Pantone 185C) */
+  --vi-red-cbg:      #CE0E2D;  /* CBG Red (Dedicated, Pantone 186C) */
+  --vi-black:        #231815;  /* Official Warm Black (Pantone Black 6C) */
+  --vi-gray-dark:    #595757;  /* Dark Grey (Pantone Cool Gray 11C) */
+  --vi-gray-mid:     #9FA0A0;  /* Mid Grey (Pantone Cool Gray 9C) */
+  --vi-gray-light:   #DCDDDD;  /* Light Grey / Hairline (Pantone Cool Gray 2C) */
+
+  /* ---- Same-Hue Extension for Multi-Series Charts (2.25) ---- */
+  --vi-wine-100:     #7F0001;  /* Wine Red 100% */
+  --vi-wine-80:      #993334;  /* Wine Red 80% */
+  --vi-wine-50:      #BF8080;  /* Wine Red 50% */
+  --vi-red-80:       #D2333C;  /* Huawei Red 80% */
+  --vi-red-50:       #E38085;  /* Huawei Red 50% */
+  --vi-red-30:       #EEB3B6;  /* Huawei Red 30% */
+
+  /* ---- Priority 2 Warm Fallback (6+ series charts only, 2.29) ---- */
+  --vi-rose:         #C40054;  /* P2 Rose Red */
+  --vi-orange:       #ED6D00;  /* P2 Warm Orange */
+  --vi-yellow:       #FCC800;  /* P2 Warm Yellow */
+
+  /* ---- Priority 3 Cool Fallback (6+ series charts only, 2.30) ---- */
+  --vi-green:        #62B230;  /* P3 Eco Green */
+  --vi-cyan:         #30B5C5;  /* P3 Tech Cyan */
+
+  /* ---- Slide Surface Systems ---- */
+  /* 5.6 White Standard */
+  --vi-bg-white:       #FFFFFF;
+  --vi-surface-light:  #F5F5F5;
+  --vi-border-light:   #DCDDDD;
+
+  /* 5.8 Dark Grey Presentation */
+  --vi-bg-grey:        #2D2A29;
+  --vi-surface-grey:   #3B3837;
+  --vi-border-grey:    #524E4D;
+
+  /* 5.7 / 5.9 Dark Black Formal & Keynote */
+  --vi-bg-black:       #161312;
+  --vi-surface-black:  #24201F;
+  --vi-border-black:   #3D3837;
+
+  /* 2.47 Full-Red Climax (max 1 slide per deck) */
+  --vi-bg-climax:      #C7000B;
+
+  /* ---- 2.48 Greyscale Compliance Steps (0%-100%) ---- */
+  --vi-gs-0:   #FFFFFF;
+  --vi-gs-10:  #E6E6E6;
+  --vi-gs-20:  #CCCCCC;
+  --vi-gs-30:  #B2B2B2;
+  --vi-gs-40:  #999999;  /* Forbidden for red-line illustration */
+  --vi-gs-50:  #808080;  /* Forbidden */
+  --vi-gs-60:  #666666;  /* Forbidden */
+  --vi-gs-70:  #4D4D4D;  /* Forbidden */
+  --vi-gs-80:  #333333;  /* Forbidden */
+  --vi-gs-90:  #191919;
+  --vi-gs-100: #000000;
+
+  /* ---- Typography (2.58 Cross-Platform Zero-Fallback Stack) ---- */
+  --vi-font:    "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  --vi-font-en: Arial, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}

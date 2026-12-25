@@ -1,0 +1,261 @@
+/* ============================================================
+   华为技术报告风格 HTML PPT 设计系统 (Classic Tech Template)
+   画布: 1280 x 720 px (16:9), 每页一个 <section class="slide">
+   ============================================================ */
+
+@import url("../../palettes/classic-tech.css");
+
+:root {
+  /* ---- 字体 ---- */
+  --hw-font: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+
+  /* ---- 字号 (对应 PPT 中的 pt) ---- */
+  --fs-title:   27px;  /* 页标题 ~20pt, 单行可容纳约44个汉字 */
+  --fs-cover:   44px;  /* 封面主标题 ~32pt */
+  --fs-h2:      20px;  /* 卡片/模块标题 ~15pt */
+  --fs-body:    16px;  /* 正文 ~12pt */
+  --fs-small:   14px;  /* 次要正文 ~10.5pt */
+  --fs-tiny:    12px;  /* 脚注/页脚 ~9pt */
+}
+
+/* ============ 页面骨架 ============ */
+html, body { margin: 0; padding: 0; background: #555; }
+.deck { width: 1280px; margin: 0 auto; }
+
+.slide {
+  position: relative;
+  width: 1280px; height: 720px;
+  background: #FFFFFF;
+  color: var(--hw-ink);
+  font-family: var(--hw-font);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 16px auto;
+  box-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.slide * { box-sizing: border-box; }
+
+/* ============ 页脚 (内容页标配) ============ */
+.footer {
+  position: absolute; left: 48px; right: 48px; bottom: 14px;
+  display: flex; align-items: center;
+  font-size: var(--fs-tiny); color: var(--hw-gray-6);
+}
+.footer .page-no { width: 90px; }
+.footer .confidential { flex: 1; }
+.footer .logo { height: 22px; vertical-align: middle; }
+
+/* ============ 封面页 ============ */
+.slide--cover { background: #FFFFFF; }
+.slide--cover .cover-photo {
+  position: absolute; top: 0; left: 0;
+  width: 1280px; height: 588px;         /* 模板中图片占上部 6.12in */
+  object-fit: cover;
+}
+.slide--cover .cover-rect {             /* 红色 L 形角标 */
+  position: absolute; left: 1030px; top: 340px;
+  width: 74px; height: 76px;
+  border-left: 3px solid var(--hw-red-bright);
+  border-top: 3px solid var(--hw-red-bright);
+}
+.slide--cover .cover-title {
+  position: absolute; left: 94px; top: 118px;
+  width: 900px;
+  font-size: var(--fs-cover); font-weight: 700; color: #262626;
+  line-height: 1.25;
+}
+.slide--cover .cover-meta {
+  position: absolute; left: 20px; top: 470px; width: 1100px;
+  font-size: 17px; font-weight: 700; color: #262626;
+  line-height: 1.7;
+}
+.slide--cover .cover-meta .label { font-weight: 700; }
+.slide--cover .security {
+  position: absolute; left: 94px; bottom: 52px;
+  font-size: var(--fs-tiny); color: var(--hw-gray-6);
+}
+.slide--cover .cover-logo {
+  position: absolute; right: 64px; bottom: 44px; height: 44px;
+}
+
+/* ============ 目录页 ============ */
+.slide--toc { background: var(--hw-bg-gray); }
+.toc-heading {
+  position: absolute; left: 96px; top: 52px;
+  font-size: 40px; font-weight: 700; color: var(--hw-ink);
+}
+.toc-underline {                        /* 标题下短红线 */
+  width: 78px; height: 4px; background: var(--hw-red);
+  margin: 10px 0 0 96px;
+}
+.toc-list { position: absolute; left: 106px; top: 190px; }
+.toc-list ol { list-style: none; margin: 0; padding: 0; }
+.toc-list li {
+  font-size: 26px; color: var(--hw-ink);
+  margin-bottom: 26px;
+}
+.toc-list li .no { margin-right: 14px; }
+.toc-list li.active {                   /* 当前章: 红色加大 */
+  color: var(--hw-red); font-size: 32px; font-weight: 700;
+}
+
+/* ============ 章节页 (大标题 + 引言) ============ */
+.slide--section { background: var(--hw-bg-gray); }
+.slide--section .section-title {
+  position: absolute; left: 37px; top: 37px;
+  width: 1160px;
+  font-size: 34px; font-weight: 700; color: var(--hw-red);
+}
+
+/* ============ 内容页 ============ */
+.slide--content { padding: 0; }
+.content-header {
+  position: absolute; left: 37px; top: 30px; right: 48px;
+}
+.content-title {
+  font-size: var(--fs-title); font-weight: 700; color: var(--hw-red);
+  line-height: 1.25; margin: 0;
+}
+.content-title .bracket { color: var(--hw-red); }
+.content-body {
+  position: absolute; left: 37px; right: 37px; top: 72px; bottom: 46px;
+  padding-top: 16px;   /* 让首行卡片骑线的 .card-tab 不被 overflow 裁剪 */
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: space-evenly;  /* 内容不足一页时均匀分布，避免底部大片留白 */
+}
+
+/* ---- 右上角章节导航面包屑 ---- */
+.crumbs {
+  position: absolute; right: 14px; top: 10px;
+  display: flex; border: 1px solid var(--hw-ink);
+  font-size: 11px; font-weight: 700; font-style: italic;
+  background: #FFF;
+}
+.crumbs .crumb { padding: 2px 10px; border-left: 1px solid var(--hw-ink); white-space: nowrap; }
+.crumbs .crumb:first-child { border-left: none; }
+.crumbs .crumb.current { background: var(--hw-red); color: #FFF; }
+.crumbs.dense .crumb { padding: 2px 7px; }   /* 面包屑 >=5 项时防溢出 */
+
+/* ============ 目标/挑战/进展 标签块 ============ */
+.label-blocks { display: flex; gap: 18px; margin-bottom: 14px; }
+.label-block { display: flex; flex: 1; min-height: 96px; }
+.label-block .tag {
+  flex: 0 0 44px;
+  background: var(--hw-red); color: #FFF;
+  font-size: 17px; font-weight: 700; line-height: 1.2;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; letter-spacing: 6px;
+  padding: 8px 0;
+}
+.label-block.blue .tag { background: var(--hw-blue); }
+.label-block .panel {
+  flex: 1; background: var(--hw-panel);
+  padding: 10px 14px; font-size: var(--fs-small);
+}
+.label-block .panel ul { margin: 0; padding-left: 4px; list-style: none; }
+.label-block .panel li { margin-bottom: 4px; position: relative; padding-left: 1.4em; }
+.label-block .panel li::before { content: "➢"; position: absolute; left: 0; color: var(--hw-ink); }
+
+/* ============ 卡片 / 围栏 ============ */
+.card {
+  border: 1.5px solid var(--hw-ink);
+  background: #FFF; padding: 10px 14px;
+  position: relative;
+}
+.card.accent { border: 2.5px solid var(--hw-red); }
+.card .card-tab {                      /* 卡片顶部居中标签(如"关键技术") */
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--hw-panel); padding: 1px 16px;
+  font-size: var(--fs-h2); font-weight: 700; color: var(--hw-red);
+  white-space: nowrap;
+}
+.card .card-title { font-weight: 700; font-size: var(--fs-h2); margin: 2px 0 6px; }
+
+/* ============ 表格 ============ */
+table.hw {
+  border-collapse: collapse; width: 100%;
+  font-size: var(--fs-small); background: #FFF;
+}
+table.hw th, table.hw td {
+  border: 1px solid var(--hw-border);
+  padding: 4px 8px; text-align: center;
+}
+table.hw th { font-weight: 700; color: var(--hw-ink); background: #FFF; }
+table.hw thead th { color: var(--hw-red); }
+table.hw tr:nth-child(even) td { background: var(--hw-row-alt); }
+table.hw td.left, table.hw th.left { text-align: left; }
+table.hw td.hl { color: var(--hw-red); font-weight: 700; }
+
+/* ============ 流程图节点 ============ */
+.flow { display: flex; align-items: center; gap: 0; }
+.node {
+  border: 1px solid var(--hw-ink); background: var(--hw-node-green);
+  padding: 4px 10px; font-size: var(--fs-small); text-align: center;
+}
+.node.blue   { background: var(--hw-node-blue); }
+.node.yellow { background: var(--hw-node-yellow); }
+.node.pink   { background: var(--hw-node-pink); }
+.node.gray   { background: #E7E6E6; }
+.arrow {
+  flex: 0 0 auto; color: var(--hw-ink); font-size: 16px; padding: 0 4px;
+}
+
+/* ============ 文字辅助 ============ */
+.red   { color: var(--hw-red); font-weight: 700; }
+.blue  { color: var(--hw-blue); }
+.green { color: var(--hw-green); font-weight: 700; }
+.orange{ color: var(--hw-orange); font-weight: 700; }
+.gray  { color: var(--hw-gray-6); }
+.small { font-size: var(--fs-small); }
+.tiny  { font-size: var(--fs-tiny); }
+b, strong { font-weight: 700; }
+
+/* 两栏 / 多栏布局 */
+.cols { display: flex; gap: 20px; }
+.cols > * { flex: 1; min-width: 0; }
+
+/* KPI 数字块 */
+.kpis { display: flex; gap: 14px; }
+.kpi {
+  flex: 1; background: var(--hw-panel); padding: 10px 14px; text-align: center;
+}
+.kpi .num { font-size: 30px; font-weight: 700; color: var(--hw-red); }
+.kpi .lbl { font-size: var(--fs-small); color: var(--hw-gray-6); }
+
+/* ============ 垂直流程（数据流图用） ============ */
+.vflow { display: flex; flex-direction: column; align-items: center; }
+.vflow .node { font-size: 13px; padding: 4px 10px; max-width: 100%; }
+.varrow {
+  width: 0; height: 0; margin: 2px 0;
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid #8c8c8c;
+}
+.vlbl { font-size: 10.5px; color: var(--hw-gray-6); text-align: center; line-height: 1.3; margin: 1px 0; }
+
+/* ============ 层分布色带 ============ */
+.chip {
+  width: 36px; height: 22px; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+
+/* ============ 紧凑表格（高密度页用） ============ */
+table.hw.compact th, table.hw.compact td { padding: 2px 6px; font-size: 12px; line-height: 1.35; }
+table.hw.compact .stage td { text-align: center; font-weight: 700; color: #FFF; }
+
+/* ============ 宽松表格（内容少的页撑满用，定义在 compact 之后以便覆盖） ============ */
+table.hw.roomy th, table.hw.roomy td { padding: 8px 10px; font-size: 14px; line-height: 1.5; }
+
+/* ============ 超紧凑表格（行数很多时用） ============ */
+table.hw.tight th, table.hw.tight td { padding: 1px 6px; font-size: 11.5px; line-height: 1.3; }
+
+/* ============ 打印 / 导出 PDF ============ */
+@media print {
+  html, body { background: #FFF; }
+  .deck { width: auto; }
+  .slide { margin: 0; box-shadow: none; page-break-after: always; }
+  @page { size: 1280px 720px; margin: 0; }
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Color Palette Showcase · Huawei Executive VI V2.0 &amp; Classic Tech</title>
+<link rel="stylesheet" href="executive-v2.css">
+<link rel="stylesheet" href="classic-tech.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--vi-surface-light);
+    color: var(--vi-black);
+    font-family: var(--vi-font);
+    line-height: 1.5;
+  }
+  .top-stripe { height: 4px; background: var(--vi-red); width: 100%; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 40px 64px; }
+
+  /* Header */
+  .page-header {
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    padding: 28px 36px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700; color: var(--vi-gray-dark);
+    letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .eyebrow-bar { width: 28px; height: 3px; background: var(--vi-red); display: inline-block; }
+  .page-header h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; color: var(--vi-black); }
+  .page-header p { margin: 0; font-size: 14px; color: var(--vi-gray-dark); }
+  .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; font-size: 13px; font-weight: 700;
+    text-decoration: none; border: 1px solid var(--vi-border-light);
+    background: var(--vi-surface-light); color: var(--vi-black);
+    transition: border-color .15s, background .15s;
+  }
+  .nav-btn:hover { border-color: var(--vi-red); color: var(--vi-red); background: var(--vi-bg-white); }
+  .nav-btn.primary { background: var(--vi-black); border-color: var(--vi-black); color: #FFF; }
+  .nav-btn.primary:hover { background: var(--vi-red); border-color: var(--vi-red); color: #FFF; }
+
+  /* Two-column palette comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 1040px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .palette-panel {
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    border-top: 4px solid var(--vi-black);
+    padding: 24px 28px 28px;
+  }
+  .palette-panel.v2 { border-top-color: var(--vi-red); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--vi-border-light);
+    margin-bottom: 18px;
+  }
+  .panel-head h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+  .panel-head .sub { font-size: 12.5px; color: var(--vi-gray-dark); margin: 0; }
+  .tag-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; white-space: nowrap;
+    background: var(--vi-surface-light); color: var(--vi-black);
+    border: 1px solid var(--vi-border-light);
+  }
+  .tag-pill.red { background: var(--vi-red); color: #FFF; border-color: var(--vi-red); }
+
+  .group-title {
+    font-size: 13px; font-weight: 700; color: var(--vi-black);
+    margin: 18px 0 10px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .group-title:first-of-type { margin-top: 0; }
+  .group-title span { font-size: 11.5px; font-weight: 400; color: var(--vi-gray-dark); }
+
+  /* Swatch Grid */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .swatch-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .swatch-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) {
+    .swatch-grid, .swatch-grid.cols-6, .swatch-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .swatch {
+    border: 1px solid var(--vi-border-light);
+    background: #FFF;
+    display: flex; flex-direction: column;
+    transition: border-color .15s;
+  }
+  .swatch:hover { border-color: var(--vi-black); }
+  .swatch-chip {
+    height: 54px;
+    padding: 8px 10px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    font-family: Arial, monospace; font-size: 12px; font-weight: 700;
+    cursor: pointer; user-select: none;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .swatch-chip .copy-hint { font-size: 10px; opacity: 0.72; font-weight: 400; }
+  .swatch-meta { padding: 8px 10px 9px; font-size: 11.5px; }
+  .swatch-name { font-weight: 700; color: var(--vi-black); line-height: 1.3; }
+  .swatch-note { font-size: 10.5px; color: var(--vi-gray-dark); margin-top: 2px; }
+  .var-btn {
+    margin-top: 6px; padding: 2px 6px;
+    font-family: Consolas, Menlo, monospace; font-size: 10.5px;
+    color: var(--vi-gray-dark); background: var(--vi-surface-light);
+    border: 1px solid var(--vi-border-light); cursor: pointer;
+    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .swatch-grid.cols-6 .swatch-meta { padding: 7px 6px 8px; }
+  .swatch-grid.cols-6 .var-btn { font-size: 9.2px; padding: 2px 4px; }
+  .var-btn:hover { border-color: var(--vi-red); color: var(--vi-red); background: #FFF; }
+
+  /* 2.48 Greyscale Ban Matrix */
+  .matrix-panel {
+    background: var(--vi-bg-white);
+    border: 1px solid var(--vi-border-light);
+    border-top: 4px solid var(--vi-red);
+    padding: 24px 28px 28px;
+  }
+  .gs-row {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 6px;
+    margin: 14px 0 10px;
+  }
+  @media (max-width: 860px) { .gs-row { grid-template-columns: repeat(4, 1fr); } }
+  .gs-cell {
+    height: 74px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; cursor: pointer;
+    border: 1px solid var(--vi-border-light);
+  }
+  .gs-cell.banned { border: 2px solid var(--vi-red); }
+  .gs-pct { font-size: 13px; font-weight: 700; font-family: Arial, sans-serif; }
+  .gs-status { font-size: 11px; font-weight: 700; }
+  .gs-hex { font-size: 10px; font-family: Consolas, monospace; opacity: 0.85; }
+  .gs-zones {
+    display: grid;
+    grid-template-columns: 4fr 5fr 2fr;
+    gap: 6px;
+  }
+  .gs-zone {
+    text-align: center; font-size: 12px; font-weight: 700;
+    padding: 7px 10px;
+  }
+  .gs-zone.ok-light { background: var(--vi-surface-light); border: 1px solid var(--vi-border-light); color: var(--vi-black); }
+  .gs-zone.ban-mid  { background: var(--vi-red); color: #FFF; }
+  .gs-zone.ok-dark  { background: var(--vi-black); color: #FFF; }
+
+  /* Rules Box */
+  .rules-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 860px) { .rules-row { grid-template-columns: 1fr; } }
+  .rule-box {
+    background: var(--vi-surface-light);
+    border: 1px solid var(--vi-border-light);
+    border-left: 4px solid var(--vi-black);
+    padding: 12px 14px; font-size: 12.5px; color: var(--vi-gray-dark);
+  }
+  .rule-box.accent { border-left-color: var(--vi-red); }
+  .rule-box strong { display: block; color: var(--vi-black); margin-bottom: 4px; font-size: 13px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--vi-black); color: #FFF;
+    border-left: 4px solid var(--vi-red);
+    padding: 10px 16px; font-size: 13px; font-weight: 700;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .18s, transform .18s;
+    pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+<div class="wrap">
+  <header class="page-header">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-bar"></span>DUAL COLOR SYSTEM · HUAWEI EXECUTIVE VI V2.0 &amp; CLASSIC TECHNICAL REPORT</div>
+      <h1>双色卡体系规范与交互色典</h1>
+      <p>点击任意色块复制 <strong>HEX 色值</strong>，点击变量标签复制 <strong>CSS 变量名</strong>。两个模板体系各自严守色卡纪律，禁止跨体系混用卡外彩虹色。</p>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">← 返回主页</a>
+      <a class="nav-btn primary" href="../templates/executive-v2/index.html">Executive VI V2.0 (35页)</a>
+      <a class="nav-btn" href="../templates/classic-tech/example.html">Classic 技术汇报模板</a>
+    </nav>
+  </header>
+
+  <div class="compare-grid">
+    <!-- Left: Executive VI V2.0 -->
+    <section class="palette-panel v2">
+      <div class="panel-head">
+        <div>
+          <h2>Style A · Executive VI V2.0 全色典</h2>
+          <p class="sub">高管汇报 / 发布会 / 品牌交付（palettes/executive-v2.css）</p>
+        </div>
+        <span class="tag-pill red">1:9 红灰比</span>
+      </div>
+
+      <div class="group-title">01 · Priority 1 首选组合（2.26–2.28）<span>日常 90% 页面与 1–4 序列图表</span></div>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#C7000B;color:#FFF" data-copy="#C7000B"><span>#C7000B</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">华为红 (通用) · 185C</div>
+            <div class="swatch-note">主强调 / 华为线 A·B / 首序列</div>
+            <button class="var-btn" data-copy="var(--vi-red)">--vi-red</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#CE0E2D;color:#FFF" data-copy="#CE0E2D"><span>#CE0E2D</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">CBG红 (专用) · 186C</div>
+            <div class="swatch-note">CBG 扁平标志与专用物料</div>
+            <button class="var-btn" data-copy="var(--vi-red-cbg)">--vi-red-cbg</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#231815;color:#FFF" data-copy="#231815"><span>#231815</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">官方黑 · Blk 6C</div>
+            <div class="swatch-note">主标题 / 三线表头 / 基线序列</div>
+            <button class="var-btn" data-copy="var(--vi-black)">--vi-black</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#595757;color:#FFF" data-copy="#595757"><span>#595757</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">深灰 · CG 11C</div>
+            <div class="swatch-note">正文 / 副标题 / 次级表头</div>
+            <button class="var-btn" data-copy="var(--vi-gray-dark)">--vi-gray-dark</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#9FA0A0;color:#FFF" data-copy="#9FA0A0"><span>#9FA0A0</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">中灰 · CG 9C</div>
+            <div class="swatch-note">脚注 / 行业均值序列 / 弱化字</div>
+            <button class="var-btn" data-copy="var(--vi-gray-mid)">--vi-gray-mid</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#DCDDDD;color:#231815" data-copy="#DCDDDD"><span>#DCDDDD</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">浅灰 · CG 2C</div>
+            <div class="swatch-note">细分割线 / 边框 / 网格线</div>
+            <button class="var-btn" data-copy="var(--vi-gray-light)">--vi-gray-light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-title">02 · 同色系延展（2.25）<span>5–6 序列复杂图表优先启用</span></div>
+      <div class="swatch-grid cols-6">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#7F0001;color:#FFF" data-copy="#7F0001"><span>#7F0001</span></div>
+          <div class="swatch-meta"><div class="swatch-name">酒红 100%</div><button class="var-btn" data-copy="var(--vi-wine-100)">--vi-wine-100</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#993334;color:#FFF" data-copy="#993334"><span>#993334</span></div>
+          <div class="swatch-meta"><div class="swatch-name">酒红 80%</div><button class="var-btn" data-copy="var(--vi-wine-80)">--vi-wine-80</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#BF8080;color:#FFF" data-copy="#BF8080"><span>#BF8080</span></div>
+          <div class="swatch-meta"><div class="swatch-name">酒红 50%</div><button class="var-btn" data-copy="var(--vi-wine-50)">--vi-wine-50</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#D2333C;color:#FFF" data-copy="#D2333C"><span>#D2333C</span></div>
+          <div class="swatch-meta"><div class="swatch-name">华为红 80%</div><button class="var-btn" data-copy="var(--vi-red-80)">--vi-red-80</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#E38085;color:#231815" data-copy="#E38085"><span>#E38085</span></div>
+          <div class="swatch-meta"><div class="swatch-name">华为红 50%</div><button class="var-btn" data-copy="var(--vi-red-50)">--vi-red-50</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#EEB3B6;color:#231815" data-copy="#EEB3B6"><span>#EEB3B6</span></div>
+          <div class="swatch-meta"><div class="swatch-name">华为红 30%</div><button class="var-btn" data-copy="var(--vi-red-30)">--vi-red-30</button></div>
+        </div>
+      </div>
+
+      <div class="group-title">03 · Priority 2 暖色 &amp; Priority 3 冷色（2.29–2.30）<span>仅 6+ 序列图表小面积兜底</span></div>
+      <div class="swatch-grid cols-6">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#C40054;color:#FFF" data-copy="#C40054"><span>#C40054</span></div>
+          <div class="swatch-meta"><div class="swatch-name">P2 玫瑰红</div><button class="var-btn" data-copy="var(--vi-rose)">--vi-rose</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#ED6D00;color:#FFF" data-copy="#ED6D00"><span>#ED6D00</span></div>
+          <div class="swatch-meta"><div class="swatch-name">P2 暖橙</div><button class="var-btn" data-copy="var(--vi-orange)">--vi-orange</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#FCC800;color:#231815" data-copy="#FCC800"><span>#FCC800</span></div>
+          <div class="swatch-meta"><div class="swatch-name">P2 暖黄</div><button class="var-btn" data-copy="var(--vi-yellow)">--vi-yellow</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#62B230;color:#FFF" data-copy="#62B230"><span>#62B230</span></div>
+          <div class="swatch-meta"><div class="swatch-name">P3 生态绿</div><button class="var-btn" data-copy="var(--vi-green)">--vi-green</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#30B5C5;color:#FFF" data-copy="#30B5C5"><span>#30B5C5</span></div>
+          <div class="swatch-meta"><div class="swatch-name">P3 科技青</div><button class="var-btn" data-copy="var(--vi-cyan)">--vi-cyan</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#2D2A29;color:#FFF" data-copy="#2D2A29"><span>#2D2A29</span></div>
+          <div class="swatch-meta"><div class="swatch-name">5.8 深灰底</div><button class="var-btn" data-copy="var(--vi-bg-grey)">--vi-bg-grey</button></div>
+        </div>
+      </div>
+
+      <div class="group-title">04 · 官方画布与暗色表面体系<span>5.6 白底 / 5.8 深灰 / 5.7-5.9 深黑</span></div>
+      <div class="swatch-grid cols-4">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#F5F5F5;color:#231815" data-copy="#F5F5F5"><span>#F5F5F5</span></div>
+          <div class="swatch-meta"><div class="swatch-name">浅灰卡片底</div><button class="var-btn" data-copy="var(--vi-surface-light)">--vi-surface-light</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#3B3837;color:#FFF" data-copy="#3B3837"><span>#3B3837</span></div>
+          <div class="swatch-meta"><div class="swatch-name">5.8 深灰卡片</div><button class="var-btn" data-copy="var(--vi-surface-grey)">--vi-surface-grey</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#161312;color:#FFF" data-copy="#161312"><span>#161312</span></div>
+          <div class="swatch-meta"><div class="swatch-name">5.7/5.9 深黑底</div><button class="var-btn" data-copy="var(--vi-bg-black)">--vi-bg-black</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#24201F;color:#FFF" data-copy="#24201F"><span>#24201F</span></div>
+          <div class="swatch-meta"><div class="swatch-name">5.7 深黑面板</div><button class="var-btn" data-copy="var(--vi-surface-black)">--vi-surface-black</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Classic Technical Report 6-Color Palette -->
+    <section class="palette-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Style B · Classic 技术汇报 6 色卡</h2>
+          <p class="sub">高密度工程/架构评审汇报（palettes/classic-tech.css）</p>
+        </div>
+        <span class="tag-pill">严守 6 色纪律</span>
+      </div>
+
+      <div class="group-title">01 · 图表配色 6 色（系列顺序从左至右）<span>蓝/绿/青一律退役</span></div>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#C5C5C5;color:#1D1D1A" data-copy="#C5C5C5"><span>#C5C5C5</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">浅灰 · Series 1</div>
+            <div class="swatch-note">基线系列 / 层带浅底 / 细边</div>
+            <button class="var-btn" data-copy="var(--hw-gray-lt)">--hw-gray-lt</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#929292;color:#FFF" data-copy="#929292"><span>#929292</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">中灰 · Series 2</div>
+            <div class="swatch-note">次要图表系列 / 弱化文字</div>
+            <button class="var-btn" data-copy="var(--hw-gray-md)">--hw-gray-md</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#666666;color:#FFF" data-copy="#666666"><span>#666666</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">深灰 · Series 3</div>
+            <div class="swatch-note">页脚 / 基线对比 / 挑战标签</div>
+            <button class="var-btn" data-copy="var(--hw-gray-dk)">--hw-gray-dk</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#E9002F;color:#FFF" data-copy="#E9002F"><span>#E9002F</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">亮红 · Series 4</div>
+            <div class="swatch-note">封面角标 / 图形点缀 / 我方系列</div>
+            <button class="var-btn" data-copy="var(--hw-red-bright)">--hw-red-bright</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#C00000;color:#FFF" data-copy="#C00000"><span>#C00000</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">深红 · Series 5</div>
+            <div class="swatch-note">页标题 / 关键数字 / 正向 P0</div>
+            <button class="var-btn" data-copy="var(--hw-red)">--hw-red</button>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#FBA000;color:#1D1D1A" data-copy="#FBA000"><span>#FBA000</span><span class="copy-hint">复制</span></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">琥珀 · Series 6</div>
+            <div class="swatch-note">警示/P1 色块（禁作小字色）</div>
+            <button class="var-btn" data-copy="var(--hw-amber)">--hw-amber</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-title">02 · 黑白灰中性色 &amp; 12% 同系浅底<span>节点底色与面板体系</span></div>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#1D1D1A;color:#FFF" data-copy="#1D1D1A"><span>#1D1D1A</span></div>
+          <div class="swatch-meta"><div class="swatch-name">正文近黑 (dk1)</div><button class="var-btn" data-copy="var(--hw-ink)">--hw-ink</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#EBEBEB;color:#1D1D1A" data-copy="#EBEBEB"><span>#EBEBEB</span></div>
+          <div class="swatch-meta"><div class="swatch-name">目录浅灰底</div><button class="var-btn" data-copy="var(--hw-bg-gray)">--hw-bg-gray</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#F2F2F2;color:#1D1D1A" data-copy="#F2F2F2"><span>#F2F2F2</span></div>
+          <div class="swatch-meta"><div class="swatch-name">内容灰面板</div><button class="var-btn" data-copy="var(--hw-panel)">--hw-panel</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#FFFFFF;color:#1D1D1A" data-copy="#FFFFFF"><span>#FFFFFF</span></div>
+          <div class="swatch-meta"><div class="swatch-name">画布纯白</div><button class="var-btn" data-copy="var(--hw-white)">--hw-white</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#FCE0E6;color:#1D1D1A" data-copy="#FCE0E6"><span>#FCE0E6</span></div>
+          <div class="swatch-meta"><div class="swatch-name">红 12% 浅底</div><button class="var-btn" data-copy="var(--hw-tint-red)">--hw-tint-red</button></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#FDEED2;color:#1D1D1A" data-copy="#FDEED2"><span>#FDEED2</span></div>
+          <div class="swatch-meta"><div class="swatch-name">琥珀 12% 浅底</div><button class="var-btn" data-copy="var(--hw-tint-amber)">--hw-tint-amber</button></div>
+        </div>
+      </div>
+
+      <div class="rules-row" style="grid-template-columns:1fr;margin-top:18px;gap:10px">
+        <div class="rule-box accent">
+          <strong>如何选用两套色卡？</strong>
+          Executive VI V2.0（<code>#C7000B</code> + 暖灰）面向高管决策、白皮书、客户提案与发布会大屏；Classic Tech（<code>#C00000</code>/<code>#E9002F</code>/<code>#FBA000</code>）面向高密度研发架构分析、参数对比与项目评审。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2.48 Greyscale Ban Matrix -->
+  <section class="matrix-panel">
+    <div class="panel-head">
+      <div>
+        <h2>VI V2.0 · 2.48 背景灰度禁区矩阵（0%–100%）</h2>
+        <p class="sub">华为红单线插画与红线元素背景对比度铁律：仅 0%–30% 浅灰与 90%–100% 深黑可用，40%–80% 中间灰严格禁用</p>
+      </div>
+      <span class="tag-pill red">VI 2.48 红线</span>
+    </div>
+
+    <div class="gs-row">
+      <div class="gs-cell" style="background:#FFFFFF;color:#231815" data-copy="#FFFFFF"><span class="gs-pct">0%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#FFFFFF</span></div>
+      <div class="gs-cell" style="background:#E6E6E6;color:#231815" data-copy="#E6E6E6"><span class="gs-pct">10%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#E6E6E6</span></div>
+      <div class="gs-cell" style="background:#CCCCCC;color:#231815" data-copy="#CCCCCC"><span class="gs-pct">20%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#CCCCCC</span></div>
+      <div class="gs-cell" style="background:#B2B2B2;color:#231815" data-copy="#B2B2B2"><span class="gs-pct">30%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#B2B2B2</span></div>
+      <div class="gs-cell banned" style="background:#999999;color:#231815" data-copy="#999999"><span class="gs-pct">40%</span><span class="gs-status" style="color:#FFF">✗ 禁用</span><span class="gs-hex">#999999</span></div>
+      <div class="gs-cell banned" style="background:#808080;color:#FFFFFF" data-copy="#808080"><span class="gs-pct">50%</span><span class="gs-status">✗ 禁用</span><span class="gs-hex">#808080</span></div>
+      <div class="gs-cell banned" style="background:#666666;color:#FFFFFF" data-copy="#666666"><span class="gs-pct">60%</span><span class="gs-status">✗ 禁用</span><span class="gs-hex">#666666</span></div>
+      <div class="gs-cell banned" style="background:#4D4D4D;color:#FFFFFF" data-copy="#4D4D4D"><span class="gs-pct">70%</span><span class="gs-status">✗ 禁用</span><span class="gs-hex">#4D4D4D</span></div>
+      <div class="gs-cell banned" style="background:#333333;color:#FFFFFF" data-copy="#333333"><span class="gs-pct">80%</span><span class="gs-status">✗ 禁用</span><span class="gs-hex">#333333</span></div>
+      <div class="gs-cell" style="background:#191919;color:#FFFFFF" data-copy="#191919"><span class="gs-pct">90%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#191919</span></div>
+      <div class="gs-cell" style="background:#000000;color:#FFFFFF" data-copy="#000000"><span class="gs-pct">100%</span><span class="gs-status">✓ 可用</span><span class="gs-hex">#000000</span></div>
+    </div>
+
+    <div class="gs-zones">
+      <div class="gs-zone ok-light">0%–30% 浅灰：红线 0.75–1.25pt 最佳可用区</div>
+      <div class="gs-zone ban-mid">40%–80% 中间灰：红线对比度发闷 · 严格禁用</div>
+      <div class="gs-zone ok-dark">90%–100% 深黑可用</div>
+    </div>
+
+    <div class="rules-row">
+      <div class="rule-box accent">
+        <strong>1:9 红灰面积铁律</strong>
+        单页品牌红面积严控 ≤ 10%，严禁整块红表头或整片粉红底色；2.47 全红反白高潮页（P16）整套限用 1 页。
+      </div>
+      <div class="rule-box">
+        <strong>多维图表色阶顺序</strong>
+        1–4 序列仅用「华为红 + 官方暖黑/深灰/中灰」；5–6 序列启用同色系酒红/红灰阶；6+ 序列再按序启用 P2 暖色 → P3 冷色。
+      </div>
+      <div class="rule-box">
+        <strong>零缺字系统字阶（2.58）</strong>
+        全套锁定 <code>Microsoft YaHei + Arial</code>（跨平台回退 PingFang SC / Noto Sans CJK SC），离线无 CDN 100% 稳定渲染。
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+  (function () {
+    const toast = document.getElementById('toast');
+    let timer = null;
+    function showToast(text) {
+      toast.textContent = '已复制：' + text;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+    function copyText(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(val)).catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    }
+    function fallbackCopy(val) {
+      const ta = document.createElement('textarea');
+      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(val);
+    }
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyText(el.getAttribute('data-copy'));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* ============================================================
+   Huawei Classic Technical Report Palette (6-Color Chart Discipline)
+   Source: Official Technical Report Template chart color card
+   Rule: Aside from photo/diagram assets, use ONLY these 6 chart
+         colors + black/white/gray neutrals. No off-palette hues.
+   ============================================================ */
+
+:root {
+  /* ---- Core 6-Color Chart Palette (series order left -> right) ---- */
+  --hw-gray-lt:    #C5C5C5;  /* Light Gray: baseline series, light bands, table hairlines */
+  --hw-gray-md:    #929292;  /* Mid Gray: secondary chart series, muted captions */
+  --hw-gray-dk:    #666666;  /* Dark Gray: secondary copy, footer, baseline/challenge tag */
+  --hw-red-bright: #E9002F;  /* Bright Red (Huawei Red): cover corner mark, highlight series */
+  --hw-red:        #C00000;  /* Deep Red: slide title, key KPI, active TOC, positive/key text */
+  --hw-amber:      #FBA000;  /* Amber: caution / P1 (fills, dots & chart series only; never small text) */
+
+  /* ---- Neutrals (theme1) ---- */
+  --hw-white:      #FFFFFF;  /* Slide canvas white */
+  --hw-ink:        #1D1D1A;  /* Primary body near-black (dk1) */
+  --hw-bg-gray:    #EBEBEB;  /* TOC & section slide background */
+  --hw-panel:      #F2F2F2;  /* Content panel fill (summary/challenge/goal blocks) */
+  --hw-row-alt:    #F7F7F7;  /* Table alternating row tint */
+  --hw-border:     #C5C5C5;  /* Table thin border (= --hw-gray-lt) */
+
+  /* ---- Same-Hue Light Tints (~12% tint for flow nodes / bands) ---- */
+  --hw-tint-red:   #FCE0E6;  /* Red tint: hotspot / critical path nodes */
+  --hw-tint-amber: #FDEED2;  /* Amber tint: quantization / caution nodes */
+
+  /* ---- Legacy Compatibility Aliases (mapped into the 6-color discipline) ---- */
+  --hw-red-dark:    var(--hw-red);
+  --hw-gray-6:      var(--hw-gray-dk);
+  --hw-gray-9:      var(--hw-gray-md);
+  --hw-blue:        var(--hw-gray-dk);    /* Retired blue -> dark gray */
+  --hw-green:       var(--hw-red);        /* Retired green -> deep red */
+  --hw-orange:      var(--hw-amber);
+  --hw-yellow:      var(--hw-amber);
+  --hw-node-green:  var(--hw-panel);
+  --hw-node-blue:   var(--hw-bg-gray);
+  --hw-node-yellow: var(--hw-tint-amber);
+  --hw-node-pink:   var(--hw-tint-red);
+}
